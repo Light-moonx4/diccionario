@@ -39,30 +39,39 @@ while not nice:
     print("3.ver datos de coder")
     print("4.salir")
 
-    select=int(input("digite que desea hacer(1,2,3 o 4):"))
+    select=leer_entero("digite que desea hacer(1,2,3 o 4):")
 
     if select==1:
-        id = int(input("digite su numero de id:"))
+        id = leer_entero("digite su numero de id:")
         nombre = input("digite un nombre: ")
         apellido = input("digite un apellido:")
-        edad = int(input("digite su edad:"))
+        edad = leer_entero("digite su edad:")
         ingles = input("digite su nivel de ingles:")
-        print("agregando coder")
-        coders = {"id":id,"nombre":nombre, "apellido": apellido,"edad": edad, "lvl_english": ingles}
-    elif select==2:
-        numero=input("digite el numero")
-        numero_delete=coders[numero]["nombre"]
-        del coders[numero]
-        print("eliminaste",numero_delete)
+        nueva_coder = str(len(coders) + 1)
+        coders [nueva_coder]= {"id":id,"nombre":nombre, "apellido": apellido,"edad": edad, "lvl_english": ingles}
+        print("agregando coder\n")
+
+    elif select == 2:
+        numero = input("digite el numero: ")
+
+        if numero in coders:
+            nombre = coders[numero]["nombre"]
+            del coders[numero]
+            print("eliminaste", nombre)
+        else:
+             print("Ese coder no existe")
 
     elif select==3:
-        busqueda = int(input("digite el id del coder que decea buscar:"))
-
+        busqueda = leer_entero("digite el id del coder que desea buscar:")
+        coder_encontrado = None
         for llave, datos in coders.items():
             if datos["id"] == busqueda:
                 coder_encontrado = datos
-
-        print(coder_encontrado)
+        if coder_encontrado:
+            print(coder_encontrado)
+        else:
+            print("coder no encontrado")
+        
         
     elif select ==4:
         print("gracias por usar nuestro servicio")
